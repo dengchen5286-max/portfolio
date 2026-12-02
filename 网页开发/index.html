@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>作品集 · Portfolio</title>
+<meta name="description" content="3D · 动效 · 交互装置 作品集">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="作品集 · Portfolio">
+<meta property="og:description" content="3D · 动效 · 交互装置 作品集">
+<meta property="og:image" content="assets/img/hero.jpg">
+<meta name="theme-color" content="#050505">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="assets/img/hero.jpg">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="is-loading">
+
+<!-- 颗粒 / 扫描线质感 -->
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- 自定义光标 -->
+<div class="cursor" aria-hidden="true">
+  <div class="cursor__ring">
+    <span class="cursor__label">VIEW</span>
+  </div>
+  <div class="cursor__dot"></div>
+</div>
+
+<!-- 开场加载 -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__inner">
+    <span class="loader__name" data-site="brand"></span>
+    <div class="loader__bar"><i></i></div>
+    <span class="loader__num">000</span>
+  </div>
+</div>
+
+<!-- 滚动进度 -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<a class="skip" href="#main">跳到主要内容</a>
+
+<!-- 顶栏 -->
+<header class="nav" id="nav">
+  <a class="nav__brand" href="#top">
+    <span data-site="brand"></span><em data-site="roleShort"></em>
+  </a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#works"><span>01</span>作品</a>
+    <a href="#about"><span>02</span>关于</a>
+    <a href="#contact"><span>03</span>联系</a>
+  </nav>
+  <a class="nav__mail" id="navMail" href="#">Email ↗</a>
+  <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span>
+    <span class="sr">菜单</span>
+  </button>
+</header>
+
+<!-- 移动端菜单 -->
+<div class="mmenu" id="mobileMenu" aria-hidden="true">
+  <a href="#works"><span>01</span>作品</a>
+  <a href="#about"><span>02</span>关于</a>
+  <a href="#contact"><span>03</span>联系</a>
+  <div class="mmenu__foot" data-site="email"></div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero__media">
+      <img id="heroImg" src="assets/img/hero.jpg" alt="" width="1536" height="1024">
+    </div>
+
+    <div class="hero__grid">
+      <p class="eyebrow hero__eyebrow">
+        <span class="dot"></span><span data-site="heroKicker"></span>
+      </p>
+
+      <h1 class="hero__title">
+        <span class="mask"><span class="mask__in" data-split data-site="latinFirst"></span></span>
+        <span class="mask"><span class="mask__in" data-split data-site="latinLast"></span></span>
+      </h1>
+
+      <div class="hero__foot">
+        <div class="hero__meta">
+          <span class="cjk" data-site="nameCjk"></span>
+          <span class="rule"></span>
+          <span data-site="role"></span>
+        </div>
+        <p class="hero__lede" data-site="heroLede"></p>
+        <a class="scrollcue" href="#works">
+          <span>SCROLL</span>
+          <i></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero__year" aria-hidden="true" data-site="year"></div>
+  </section>
+
+  <!-- ============ WORKS ============ -->
+  <section class="section works" id="works">
+    <div class="sec-head">
+      <p class="sec-index">SECTION 01</p>
+      <h2 class="sec-title"><span data-site="worksTitle"></span></h2>
+      <p class="sec-note" data-site="worksNote"></p>
+    </div>
+
+    <ol class="wlist" id="wlist"></ol>
+
+    <div class="works__foot">
+      <p data-site="worksFoot"></p>
+    </div>
+  </section>
+
+  <!-- 跑马灯分隔 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track"></div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="sec-head">
+      <p class="sec-index">SECTION 02</p>
+      <h2 class="sec-title">关于</h2>
+    </div>
+
+    <div class="about__body">
+      <div class="about__portrait">
+        <img src="assets/img/portrait.jpg" alt="肖像" loading="lazy" width="1536" height="1024">
+        <span class="about__cap">STUDIO · <span data-site="year"></span></span>
+      </div>
+
+      <div class="about__text">
+        <p class="about__lede cjk" data-site="aboutLede"></p>
+        <p class="about__p cjk" data-site="aboutBody"></p>
+
+        <dl class="stats" id="stats"></dl>
+
+        <ul class="skills" id="skills"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="sec-head">
+      <p class="sec-index">SECTION 03</p>
+      <h2 class="sec-title">联系</h2>
+    </div>
+
+    <div class="contact__body">
+      <p class="contact__lede cjk" data-site="contactLede"></p>
+      <a class="contact__mail" id="mailLink" href="#">
+        <span data-site="email"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+
+      <ul class="socials" id="socials"></ul>
+    </div>
+
+    <footer class="foot">
+      <span>© <span data-site="year"></span> <span data-site="nameCjk"></span></span>
+      <span>DESIGNED &amp; BUILT BY HAND</span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </section>
+</main>
+
+<!-- 作品详情 -->
+<dialog class="sheet" id="sheet">
+  <div class="sheet__bar">
+    <span class="sheet__idx" id="sheetIdx"></span>
+    <button class="sheet__close" id="sheetClose" aria-label="关闭">关闭 ✕</button>
+  </div>
+  <div class="sheet__body">
+    <figure class="sheet__media"><img id="sheetImg" alt=""></figure>
+    <div class="sheet__info">
+      <p class="sheet__kicker" id="sheetKicker"></p>
+      <h3 class="sheet__title cjk" id="sheetTitle"></h3>
+      <p class="sheet__desc cjk" id="sheetDesc"></p>
+      <dl class="sheet__meta" id="sheetMeta"></dl>
+      <a class="sheet__link" id="sheetLink" target="_blank" rel="noopener">查看完整项目 ↗</a>
+    </div>
+  </div>
+</dialog>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
